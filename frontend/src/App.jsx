@@ -1,22 +1,26 @@
-import FooterCowork from "./components/Footer";
-import HeaderCowork from "./components/Header";
+import { Routes, Route } from "react-router-dom";
+import { Layout } from "./components/Layout";
+import { HomeCowork } from "./pages/Home";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { LoginCowork } from "./pages/Acceso";
+import { RegistroCowork } from "./pages/Registro";
+import { ReservasCowork } from "./pages/Reservas";
+import { DashboardCowork } from "./pages/Dashboard";
+
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-fondo flex flex-col justify-between">
-      {/* Header */}
-      <HeaderCowork />
-
-      {/* Contenido central */}
-      <main className="p-8 text-center flex-1">
-        <h1 className="text-2xl font-bold text-principal">
-          🏢 CoWorkSpace Calatrava
-        </h1>
-        <p className="text-slate-600 mt-2">Área de trabajo en desarrollo...</p>
-      </main>
-
-      {/* Footer */}
-      <FooterCowork />
-    </div>
+    
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<HomeCowork />} />
+          <Route path="reservas" element={<ReservasCowork />} />
+          <Route path="dashboard" element={<DashboardCowork />} />
+          <Route path="login" element={<LoginCowork />} />
+          <Route path="registro" element={<RegistroCowork />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    
   );
 }

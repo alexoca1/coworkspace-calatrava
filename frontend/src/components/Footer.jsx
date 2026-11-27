@@ -1,4 +1,4 @@
-function FooterCowork() {
+export function FooterCowork() {
   return (
     <footer className="bg-superficie border-t border-divisor text-sm leading-relaxed p-6 mt-8">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
@@ -81,7 +81,9 @@ function FooterCowork() {
         </div>
 
         <div className="flex flex-col items-start gap-2 p-2 font-semibold text-slate-700">
-          <p className="text-lg font-bold text-slate-principal">Espacios y Planes</p>
+          <p className="text-lg font-bold text-slate-principal">
+            Espacios y Planes
+          </p>
           <p>
             <a
               className="hover:text-corporativo hover:underline transition-colors"
@@ -164,5 +166,3 @@ function FooterCowork() {
     </footer>
   );
 }
-
-export default FooterCowork;

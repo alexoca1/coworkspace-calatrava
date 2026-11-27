@@ -39,7 +39,6 @@ yarn-error.log*
 pnpm-debug.log*
 repomix*
 *.repomix
-contexto-proyecto.txt
 *.crash
 *.dump
 
