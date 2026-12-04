@@ -7,7 +7,8 @@ export function BotonCowork({
   className = "",
 }) {
   const estilosBase =
-    "px-4 py-2 rounded-md text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap";
+    "px-4 py-2 rounded-md text-sm font-semibold transition-colors whitespace-nowrap";
+
   const estilosVariante = {
     primario: "bg-corporativo text-white hover:bg-sky-700",
     secundario:
@@ -21,7 +22,7 @@ export function BotonCowork({
       onClick={onClick}
       disabled={disabled}
       className={`${estilosBase} ${estilosVariante[variante]} ${
-        disabled ? "opacity-50 cursor-not-allowed" : ""
+        disabled ? "opacity-50 cursor-not-allowed pointer-events-none" : "cursor-pointer"
       } ${className}`}
     >
       {children}

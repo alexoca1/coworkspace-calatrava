@@ -46,7 +46,7 @@ export function RegistroCowork() {
       await registrarUsuario(nombre, email, password, planCodigo);
 
       alert("¡Cuenta creada con éxito! Inicia sesión para continuar.");
-      navigate("/");
+      navigate("/login");
     } catch (err) {
       setError(err.message);
       alert(err.message);
@@ -54,7 +54,7 @@ export function RegistroCowork() {
       setCargando(false);
     }
 
-    navigate("/login");
+   
     console.log("Creando cuenta con:", { nombre, email, password, planCodigo });
     setNombre("");
     setEmail("");
@@ -139,7 +139,7 @@ export function RegistroCowork() {
             />
 
             <label className="font-semibold text-xs text-principal">
-              Contraseña:
+              Repetir Contraseña:
             </label>
             <input
               type="password"
@@ -169,9 +169,10 @@ export function RegistroCowork() {
             variante="primario"
             className="w-full mt-2 py-2.5"
           >
-            Completar Registro"
+            Completar Registro
           </BotonCowork>
         </form>
+         {error && (<p className="text-ocupado m-2">{error}</p>)}
       </div>
     </div>
   );

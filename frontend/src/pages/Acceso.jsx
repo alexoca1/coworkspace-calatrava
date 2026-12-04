@@ -15,7 +15,7 @@ export function LoginCowork() {
 
   const manejarLogin = async (e) => {
     e.preventDefault();
-    setError("");
+    setError(null);
 
     if (!email.trim() || !password.trim()) {
       setError("Por favor, rellena ambos campos");
@@ -115,7 +115,7 @@ export function LoginCowork() {
             Entrar a mi Cuenta
           </BotonCowork>
         </form>
-
+              {error && (<p className="text-ocupado m-2">{error}</p>)}
         <div className="bg-green-100 border border-green-300 rounded-lg p-3 mt-5">
           <p className="text-green-800 text-xs leading-relaxed">
             <span className="font-semibold">🔒 Seguridad:</span> Autenticación

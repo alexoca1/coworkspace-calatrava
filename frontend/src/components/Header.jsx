@@ -1,10 +1,10 @@
-import { useNavigate, NavLink } from "react-router-dom";
+import { useNavigate, NavLink, Link } from "react-router-dom";
 import { BotonCowork } from "./Boton";
 import LogoCowork from "./Logo";
 import { useAuth } from "../context/AuthContext";
 
 export function HeaderCowork() {
-  const { token, usuario, login, logout, usuarioValido } = useAuth();
+  const {  usuario, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -16,7 +16,7 @@ export function HeaderCowork() {
     <header className="bg-superficie border-b border-divisor ">
       <div className="max-w-7xl mx-auto py-4 px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
         {/*Logo */}
-        <div
+        <Link
           onClick={() => navigate("/")}
           className="flex items-center gap-3.5 cursor-pointer"
         >
@@ -30,12 +30,12 @@ export function HeaderCowork() {
               Calatrava
             </span>
           </div>
-        </div>
+        </Link>
 
         <div className="flex flex-wrap  items-center gap-3 ">
           {usuario ? (
             <>
-              <p className="shrink-0">
+              <p className="shrink-0 truncate max-w-30 sm:max-w-37.5 md:max-w-50">
                 {usuario.nombre} | Plan: {usuario.planCodigo}
               </p>
               <BotonCowork variante="peligro" onClick={handleLogout}>
@@ -67,7 +67,7 @@ export function HeaderCowork() {
           <NavLink
             to="/"
             className={({ isActive }) =>
-              `${
+              `pb-0.5 transition-colors ${
                 isActive
                   ? "text-sky-400 font-bold border-b-2 border-sky-400"
                   : "text-divisor hover:text-sky-400 hover:underline"
